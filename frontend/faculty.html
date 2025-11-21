@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Faculty Portal | CMR Faculty Movement System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <div class="navigation">
+        <button class="nav-btn" onclick="window.location.href='faculty.html'">Faculty Portal</button>
+        <button class="nav-btn" onclick="window.location.href='myrequests.html'">My Requests</button>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <div id="facultyPage" class="page active">
+        <div class="container">
+            <div class="header">
+                <img src="logo.jpg" alt="CMR Logo" class="logo">
+                <h1>Faculty Movement Request</h1>
+                <p>Submit your movement request for approval</p>
+            </div>
+            <form id="facultyForm">
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="facultyId">Faculty ID</label>
+                        <input type="text" id="facultyId" name="facultyId" required />
+                    </div>
+                    <div class="form-group half">
+                        <label for="facultyName">Faculty Name</label>
+                        <input type="text" id="facultyName" name="facultyName" required />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="department">Department</label>
+                        <select id="department" name="department" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Electronics">Electronics & Communication</option>
+                            <option value="Mechanical">Mechanical Engineering</option>
+                            <option value="Civil">Civil Engineering</option>
+                            <option value="Mathematics">Mathematics</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="English">English</option>
+                            <option value="Management">Management Studies</option>
+                        </select>
+                    </div>
+                    <div class="form-group half">
+                        <label for="contactNumber">Contact Number</label>
+                        <input type="tel" id="contactNumber" name="contactNumber" required />
+                    </div>
+                </div>
+                <div class="permission-section">
+                    <h3>Select Permission Type</h3>
+                    <div class="permission-grid">
+                        <div class="permission-item">
+                            <label>
+                                <input type="checkbox" name="permissionType" value="early" /> Early Permission
+                            </label>
+                            <div id="earlyDateTime" class="datetime-group">
+                                <input type="time" name="earlyTime" />
+                                <input type="date" name="earlyDate" />
+                            </div>
+                        </div>
+                        <div class="permission-item">
+                            <label>
+                                <input type="checkbox" name="permissionType" value="late" /> Late Permission
+                            </label>
+                            <div id="lateDateTime" class="datetime-group">
+                                <input type="time" name="lateTime" />
+                                <input type="date" name="lateDate" />
+                            </div>
+                        </div>
+                        <div class="permission-item">
+                            <label>
+                                <input type="checkbox" name="permissionType" value="casual" /> Casual Leave
+                            </label>
+                            <div id="casualDateTime" class="datetime-group">
+                                <input type="date" name="casualFromDate" />
+                                <input type="date" name="casualToDate" />
+                            </div>
+                        </div>
+                        <div class="permission-item">
+                            <label>
+                                <input type="checkbox" name="permissionType" value="duty" /> Outgoing on Duty
+                            </label>
+                            <div id="dutyDateTime" class="datetime-group">
+                                <input type="time" name="dutyTime" />
+                                <input type="date" name="dutyToDate" />
+                            </div>
+                        </div>
+                        <div class="permission-item">
+                            <label>
+                                <input type="checkbox" name="permissionType" value="outing" /> Outing Permission
+                            </label>
+                            <div id="outingDateTime" class="datetime-group">
+                                <input type="time" name="outingFromTime" />
+                                <input type="time" name="outingToTime" />
+                                <input type="date" name="outingDate" />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="reason">Reason for Request</label>
+                    <textarea id="reason" name="reason" required></textarea>
+                </div>
+                <div id="facultyMessage" class="message" style="display: none;"></div>
+                <button type="submit" class="submit-btn">Submit Request</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script></script>
+</body>
+</html>

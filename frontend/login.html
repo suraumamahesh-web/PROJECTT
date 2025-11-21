@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | Faculty Movement System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .center-box { max-width: 400px; margin: 60px auto; background: #fff; border-radius: 15px; padding: 40px; }
+        .logo { width: 140px; display: block; margin: 0 auto 18px; }
+        .message { margin: 20px 0; display:none; }
+    </style>
+</head>
+<body>
+    <div class="center-box">
+        <img src="logo.jpg" class="logo" alt="CMR Logo">
+        <h2 style="text-align:center;">Login</h2>
+        <form id="loginForm">
+            <label>User Type:</label>
+            <select name="userType" required>
+                <option value="">Select</option>
+                <option value="faculty">Faculty</option>
+                <option value="hod">HOD</option>
+            </select>
+            <label>Username:</label>
+            <input type="text" name="username" autocomplete="username" required />
+            <label>Password:</label>
+            <input type="password" name="password" autocomplete="current-password" required />
+            <button type="submit" class="submit-btn" style="width:100%;margin-top:18px;">Login</button>
+            <div style="margin-top:18px; text-align:center;">
+                <span>Don't have an account? <a href="register.html">Register</a></span>
+            </div>
+            <div id="loginMessage" class="message"></div>
+        </form>
+    </div>
+    <script>
+        document.getElementById('loginForm').onsubmit = function(e) {
+            e.preventDefault();
+            const type = this.userType.value;
+            const username = this.username.value.trim();
+            const password = this.password.value.trim();
+
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.username === username && u.password === password && u.userType === type);
+
+            if (!user) {
+                showMessage('loginMessage', 'Invalid credentials!', 'error');
+                return;
+            }
+            // Save session
+            localStorage.setItem('currentUser', JSON.stringify({ username, userType: type, name: user.name }));
+            showMessage('loginMessage', 'Login successful! Redirecting...', 'success');
+            setTimeout(() => {
+                if (type === 'faculty') window.location = 'faculty.html';
+                else window.location = 'hod.html';
+            }, 1000);
+        };
+
+        function showMessage(id, message, type) {
+            const el = document.getElementById(id);
+            el.textContent = message;
+            el.style.display = 'block';
+            el.className = 'message ' + type;
+        }
+    </script>
+</body>
+</html>

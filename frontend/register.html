@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register | Faculty Movement System</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .center-box { max-width: 400px; margin: 60px auto; background: #fff; border-radius: 15px; padding: 40px; }
+        .logo { width: 140px; display: block; margin: 0 auto 18px; }
+        .message { margin: 20px 0; display:none; }
+    </style>
+</head>
+<body>
+    <div class="center-box">
+        <img src="logo.jpg" class="logo" alt="CMR Logo">
+        <h2 style="text-align:center;">Register</h2>
+        <form id="registerForm">
+            <label>User Type:</label>
+            <select name="userType" required>
+                <option value="">Select</option>
+                <option value="faculty">Faculty</option>
+                <option value="hod">HOD</option>
+            </select>
+            <label>Full Name:</label>
+            <input type="text" name="name" required />
+            <label>Username:</label>
+            <input type="text" name="username" autocomplete="username" required />
+            <label>Password:</label>
+            <input type="password" name="password" autocomplete="new-password" required />
+            <button type="submit" class="submit-btn" style="width:100%;margin-top:18px;">Register</button>
+            <div style="margin-top:18px; text-align:center;">
+                <span>Have an account? <a href="login.html">Login</a></span>
+            </div>
+            <div id="registerMessage" class="message"></div>
+        </form>
+    </div>
+    <script>
+        document.getElementById('registerForm').onsubmit = function(e) {
+            e.preventDefault();
+            const type = this.userType.value;
+            const username = this.username.value.trim();
+            const password = this.password.value.trim();
+            const name = this.name.value.trim();
+
+            let users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.some(u => u.username === username && u.userType === type)) {
+                showMessage('registerMessage', 'User already exists!', 'error');
+                return;
+            }
+            users.push({ username, password, userType: type, name: name });
+            localStorage.setItem('users', JSON.stringify(users));
+            showMessage('registerMessage', 'Registration successful! Login now.', 'success');
+            setTimeout(() => window.location = 'login.html', 1200);
+        };
+
+        function showMessage(id, message, type) {
+            const el = document.getElementById(id);
+            el.textContent = message;
+            el.style.display = 'block';
+            el.className = 'message ' + type;
+        }
+    </script>
+</body>
+</html>
